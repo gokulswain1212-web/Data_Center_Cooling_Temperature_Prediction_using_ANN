@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071126">
+  <title>Sign in · Data Center Cooling AI</title>
+  <link rel="stylesheet" href="/login.css">
+</head>
+<body>
+  <main class="signin-layout">
+    <section class="visual-panel" aria-label="Cooling dashboard capabilities">
+      <div class="visual-shade"></div>
+      <div class="visual-content">
+        <div class="visual-brand">
+          <span class="brand-mark" aria-hidden="true">❄</span>
+          <span>DATA CENTER<br><strong>COOLING AI</strong></span>
+        </div>
+        <div class="visual-caption">
+          <span class="eyebrow">INTELLIGENT COOLING INSIGHTS</span>
+          <h2>See the trend.<br><span>Plan ahead.</span></h2>
+          <p>Temperature forecasting from historical data center sensor readings.</p>
+        </div>
+        <ul class="feature-list">
+          <li><span class="feature-icon" aria-hidden="true">⌁</span><span>ANN temperature prediction</span></li>
+          <li><span class="feature-icon" aria-hidden="true">▥</span><span>10, 30 and 60-minute forecasts</span></li>
+          <li><span class="feature-icon" aria-hidden="true">◉</span><span>Model comparison and evaluation</span></li>
+          <li><span class="feature-icon" aria-hidden="true">❄</span><span>Cooling risk indicators</span></li>
+        </ul>
+        <p class="history-note">Historical dataset · Not connected to live telemetry</p>
+      </div>
+    </section>
+
+    <section class="signin-panel" aria-labelledby="signin-title">
+      <div class="signin-content">
+        <div class="product-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" role="presentation">
+            <path d="M9 18 32 8l23 10-23 11Z"></path>
+            <path d="M9 18v15l23 11 23-11V18M9 33v14l23 11 23-11V33"></path>
+            <path d="M32 17v25M26 23l12 12M38 23 26 35"></path>
+          </svg>
+        </div>
+        <p class="eyebrow">DATA CENTER COOLING</p>
+        <h1 id="signin-title">Temperature <span>Prediction</span></h1>
+        <p class="system-subtitle">Forecasting system · ANN and Linear Regression</p>
+        <div class="section-divider"><span></span>SECURE DASHBOARD ACCESS<span></span></div>
+
+        <div class="signin-card">
+          <h2><span aria-hidden="true">◉</span> Sign in</h2>
+          <p class="card-intro">Enter your account details to continue.</p>
+          <form id="signin-form">
+            <label for="username">Username</label>
+            <div class="input-wrap">
+              <span aria-hidden="true">✉</span>
+              <input id="username" name="username" type="text"
+                     autocomplete="username" value="gokul swain" required>
+            </div>
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <span aria-hidden="true">▣</span>
+              <input id="password" name="password" type="password"
+                     autocomplete="current-password" required>
+              <button class="password-toggle" id="password-toggle" type="button"
+                      aria-label="Show password" aria-pressed="false">◉</button>
+            </div>
+            <p id="signin-error" class="signin-error" role="alert" hidden></p>
+            <button type="submit" id="signin-button">Sign in</button>
+          </form>
+          <p class="session-note"><span aria-hidden="true">●</span> Secure session · Automatically expires after 8 hours</p>
+        </div>
+        <p class="copyright">Data Center Cooling Temperature Prediction</p>
+      </div>
+    </section>
+  </main>
+  <script src="/login.js" defer></script>
+</body>
+</html>

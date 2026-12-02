@@ -1,0 +1,26 @@
+[
+  {
+    "horizon_minutes": 10,
+    "model_name": "Linear Regression",
+    "training_sequences": 50561,
+    "first_target_timestamp": "2019-01-14 20:10:00",
+    "last_target_timestamp": "2019-12-31 22:50:00",
+    "model_path": "C:\\Users\\LENOVO\\Desktop\\deep_learning_project\\Data Center Cooling Temperature Prediction using ANN\\backend\\models\\forecast_horizons\\horizon_10_minutes.joblib"
+  },
+  {
+    "horizon_minutes": 30,
+    "model_name": "Linear Regression",
+    "training_sequences": 50559,
+    "first_target_timestamp": "2019-01-14 20:30:00",
+    "last_target_timestamp": "2019-12-31 22:50:00",
+    "model_path": "C:\\Users\\LENOVO\\Desktop\\deep_learning_project\\Data Center Cooling Temperature Prediction using ANN\\backend\\models\\forecast_horizons\\horizon_30_minutes.joblib"
+  },
+  {
+    "horizon_minutes": 60,
+    "model_name": "Linear Regression",
+    "training_sequences": 50556,
+    "first_target_timestamp": "2019-01-14 21:00:00",
+    "last_target_timestamp": "2019-12-31 22:50:00",
+    "model_path": "C:\\Users\\LENOVO\\Desktop\\deep_learning_project\\Data Center Cooling Temperature Prediction using ANN\\backend\\models\\forecast_horizons\\horizon_60_minutes.joblib"
+  }
+]

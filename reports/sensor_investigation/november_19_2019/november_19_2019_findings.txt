@@ -1,0 +1,7 @@
+Event: November 19, 2019 around 14:00
+
+Inlet sensors: before mean=30.663 C, during mean=31.244 C, after mean=33.830 C.
+Inlet outlier counts: 521 unusually high, 86 unusually low, 2705 normal.
+Outlet sensors: before mean=36.493 C, during mean=38.046 C, after mean=43.195 C.
+Outlet outlier counts: 608 unusually high, 236 unusually low, 2468 normal.
+An unusually high or low reading is only a statistical change and does not by itself prove sensor or hardware failure.

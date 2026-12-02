@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071126">
+  <title>Neon Data Center Cooling Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44">
+          <path d="M8 14 22 7l14 7-14 7Z"></path>
+          <path d="M8 14v10l14 7 14-7V14M8 24v9l14 7 14-7v-9"></path>
+        </svg>
+      </div>
+      <div><strong>Data Center</strong><span>Cooling AI</span></div>
+    </div>
+
+    <nav class="nav-list" aria-label="Dashboard navigation">
+      <button class="nav-item active" data-target="overview">
+        <span class="nav-icon">&#8962;</span><span>Overview</span>
+      </button>
+      <button class="nav-item" data-target="prediction">
+        <span class="nav-icon">&#9878;</span><span>Temperature Prediction</span>
+      </button>
+      <button class="nav-item" data-target="forecasting">
+        <span class="nav-icon">&#9716;</span><span>Forecasting</span><small>10/30/60 min</small>
+      </button>
+      <button class="nav-item" data-target="analytics">
+        <span class="nav-icon">&#9776;</span><span>Model Analytics</span>
+      </button>
+      <button class="nav-item" data-target="sensor">
+        <span class="nav-icon">&#8767;</span><span>Sensor Monitoring</span>
+      </button>
+      <button class="nav-item" data-target="reports">
+        <span class="nav-icon">&#9638;</span><span>Reports</span>
+      </button>
+    </nav>
+
+    <div class="model-status">
+      <span class="status-ring" id="model-status-icon">…</span>
+      <div><span>Model Status</span><strong id="model-status">Loading</strong></div>
+    </div>
+  </aside>
+
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="top-title">
+        <div class="temperature-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <circle cx="21" cy="31" r="7"></circle>
+            <path d="M21 24V9a5 5 0 0 1 10 0v15"></path>
+            <path d="M31 24h5M31 30h5M31 36h5"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Data Center Cooling <span>Temperature Prediction</span></h1>
+          <p>Historical sensor data · Not connected to a live sensor feed</p>
+        </div>
+      </div>
+      <div class="date-card">
+        <span class="calendar-icon">&#9638;</span>
+        <div><strong id="latest-date">Loading...</strong><small id="latest-timestamp">Loading observation...</small></div>
+      </div>
+      <button class="signout-button" id="signout-button" type="button">Sign out</button>
+    </header>
+
+    <div id="loading-state" class="loading-state" role="status">Loading sensor observations and forecast models...</div>
+    <div id="dashboard-error" class="dashboard-error" role="alert" hidden></div>
+
+    <section class="metrics" id="overview">
+      <article class="metric-card sensor-card">
+        <div class="metric-icon chip-icon">
+          <svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="5"></rect><rect x="17" y="17" width="14" height="14" rx="2"></rect><path d="M16 4v6M24 4v6M32 4v6M16 38v6M24 38v6M32 38v6M4 16h6M4 24h6M4 32h6M38 16h6M38 24h6M38 32h6"></path></svg>
+        </div>
+        <div><span>Total Sensors</span><strong>3,312</strong></div>
+        <svg class="spark" viewBox="0 0 60 22"><path d="M1 17C10 17 11 9 20 12s10 6 18 1 8-9 20-10"></path></svg>
+      </article>
+      <article class="metric-card inlet-card">
+        <div class="metric-icon">
+          <svg viewBox="0 0 48 48"><circle cx="21" cy="32" r="7"></circle><path d="M21 25V10a5 5 0 0 1 10 0v15"></path></svg>
+        </div>
+        <div><span>Avg. Inlet Temperature</span><strong id="inlet-value">-- °C</strong></div>
+      </article>
+      <article class="metric-card outlet-card">
+        <div class="metric-icon">
+          <svg viewBox="0 0 48 48"><circle cx="21" cy="32" r="7"></circle><path d="M21 25V10a5 5 0 0 1 10 0v15"></path></svg>
+        </div>
+        <div><span>Avg. Outlet Temperature</span><strong id="outlet-value">-- °C</strong></div>
+      </article>
+      <article class="metric-card power-card">
+        <div class="metric-icon">
+          <svg viewBox="0 0 48 48"><path d="M27 3 10 27h13l-2 18 17-25H25Z"></path></svg>
+        </div>
+        <div><span>Power Consumption</span><strong id="power-value">-- W</strong></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel trend-panel">
+        <div class="panel-heading">
+          <h2><span class="heading-icon">↗</span>Temperature Trend <small>(Inlet vs Outlet)</small></h2>
+          <div class="range-tabs" aria-label="Trend range">
+            <button data-range="144" class="active">24 H</button>
+            <button data-range="1008">7 D</button>
+            <button data-range="4320">30 D</button>
+          </div>
+        </div>
+        <div id="trend-chart" class="chart chart-large" aria-label="Temperature trend chart"></div>
+        <div class="chart-legend"><span class="legend inlet"></span>Inlet Temperature <span class="legend outlet"></span>Outlet Temperature</div>
+      </article>
+
+      <article class="panel prediction-panel" id="prediction">
+        <div class="panel-heading"><h2><span class="heading-icon">◎</span>Temperature Prediction</h2></div>
+        <div class="prediction-layout">
+          <div class="prediction-fields">
+            <div class="sequence-summary">
+              <strong>Forecast input</strong>
+              <span id="sequence-status">Loading latest actual observations...</span>
+              <small id="sequence-timestamp"></small>
+            </div>
+          </div>
+          <div class="prediction-result">
+            <div class="thermometer">♨</div>
+            <span>10-minute ANN<br>prediction</span>
+            <strong id="prediction-value">-- °C</strong>
+            <small id="prediction-timestamp" class="prediction-timestamp">Forecast time unavailable</small>
+          </div>
+        </div>
+        <button class="predict-button" id="predict-button"><span>▶</span>Forecast from Latest Observations</button>
+      </article>
+
+      <article class="panel actual-panel">
+        <div class="panel-heading">
+          <h2><span class="heading-icon">◎</span>Actual vs Predicted Outlet Temperature <small>(ANN · 10-minute holdout)</small></h2>
+        </div>
+        <div id="actual-chart" class="chart chart-medium" aria-label="Actual versus predicted chart"></div>
+        <div class="chart-legend"><span class="legend actual-legend"></span>Actual <span class="legend predicted-legend"></span>ANN prediction</div>
+      </article>
+
+      <article class="panel forecasting-panel" id="forecasting">
+        <div class="panel-heading"><h2><span class="heading-icon">▣</span>Multi-Step Forecasting</h2></div>
+        <div class="forecast-grid">
+          <div class="forecast-card cyan">
+            <span>◷ <b>10 Minutes</b></span><strong id="forecast-10">-- °C</strong><small id="forecast-model-10">Awaiting model</small><small id="forecast-ts-10">Awaiting forecast</small><small id="forecast-eval-10">Validation metrics unavailable</small>
+          </div>
+          <div class="forecast-card blue">
+            <span>◷ <b>30 Minutes</b></span><strong id="forecast-30">-- °C</strong><small id="forecast-model-30">Awaiting model</small><small id="forecast-ts-30">Awaiting forecast</small><small id="forecast-eval-30">Validation metrics unavailable</small>
+          </div>
+          <div class="forecast-card purple">
+            <span>◷ <b>60 Minutes</b></span><strong id="forecast-60">-- °C</strong><small id="forecast-model-60">Awaiting model</small><small id="forecast-ts-60">Awaiting forecast</small><small id="forecast-eval-60">Validation metrics unavailable</small>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel comparison-panel" id="analytics">
+        <div class="panel-heading"><h2><span class="heading-icon">▥</span>Model Performance <small>(walk-forward averages)</small></h2></div>
+        <p id="evaluation-meta" class="panel-note">Loading evaluation method and date range...</p>
+        <div id="model-chart" class="table-wrap" aria-label="Model comparison metrics"></div>
+      </article>
+
+      <article class="panel sensor-panel" id="sensor">
+        <div class="panel-heading"><h2><span class="heading-icon">◉</span>Sensor Monitoring <small>(historical aggregates)</small></h2></div>
+        <p class="panel-note">Readings are dataset means, not individual sensor values or live telemetry.</p>
+        <div id="sensor-monitoring" class="table-wrap" aria-live="polite">Loading actual sensor aggregates...</div>
+      </article>
+
+      <article class="panel insight-panel" id="reports">
+        <div class="panel-heading"><h2><span class="heading-icon">▤</span>Horizon Evaluation</h2></div>
+        <p class="panel-note">Historical test-set averages; no metrics are calculated from future training data.</p>
+        <div id="horizon-chart" class="table-wrap" aria-label="Multi-horizon model evaluation"></div>
+      </article>
+
+      <article class="panel risk-panel">
+        <div class="panel-heading"><h2><span class="heading-icon">△</span>Cooling Risk Analysis <small>(provisional)</small></h2></div>
+        <div class="risk-values">
+          <div><span>Observed outlet</span><strong id="risk-observed">-- °C</strong></div>
+          <div><span>ANN prediction</span><strong id="risk-predicted">-- °C</strong></div>
+          <div><span>Difference</span><strong id="risk-difference">-- °C</strong></div>
+        </div>
+        <div class="risk-classification"><span>Classification</span><strong id="risk-class" class="risk-badge">Unclassified</strong></div>
+        <p id="risk-reason" class="panel-note">Waiting for the prediction and threshold assessment...</p>
+        <small id="risk-threshold-note" class="panel-note">No validated engineering limits are configured.</small>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
